@@ -1,0 +1,56 @@
+{
+  "dataset": {
+    "name": "CIFAR-10",
+    "available_training_samples": 50000,
+    "used_training_samples": 10000,
+    "validation_fraction": 0.2,
+    "test_samples": 10000,
+    "classes": 10,
+    "image_shape": [
+      32,
+      32,
+      3
+    ],
+    "seed": 42
+  },
+  "model": {
+    "backbone": "ResNet50",
+    "pretraining": "ImageNet",
+    "selected_phase": "phase_1",
+    "total_parameters": 23858890,
+    "phase_1_trainable_parameters": 271178,
+    "phase_1_non_trainable_parameters": 23587712
+  },
+  "evaluation": {
+    "phase_1": {
+      "loss": 1.1455243825912476,
+      "accuracy": 0.6118
+    },
+    "phase_2": {
+      "loss": 1.2603033781051636,
+      "accuracy": 0.5693
+    },
+    "phase_2_accuracy_delta": -0.0425,
+    "correct_predictions": 6118,
+    "misclassifications": 3882,
+    "macro_average": {
+      "precision": 0.61,
+      "recall": 0.612,
+      "f1_score": 0.607
+    },
+    "best_class_by_f1": {
+      "label": "ship",
+      "f1_score": 0.701
+    },
+    "weakest_class_by_f1": {
+      "label": "cat",
+      "f1_score": 0.453
+    }
+  },
+  "provenance": {
+    "final_source_notebook_sha256": "01c71997137aea886153ff7c5a667055c9cce20af6e3a80e5a176c9897519fc6",
+    "public_notebook_sha256": "48328c867e4e48958324f9667b7a4aa5d94182cda90ceea71d725c854eec1bcd",
+    "code_source_sha256": "befc837bf9ff09e4048b61cab6cf8415b3b5e420d900c03259fcecf7965ce9d2",
+    "derivation": "Existing notebook outputs and project artifacts; no model retraining."
+  }
+}

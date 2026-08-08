@@ -1,0 +1,22 @@
+{
+  "base_cast_dtype": "float32",
+  "input_shape": [
+    32,
+    32,
+    3
+  ],
+  "resnet50_preprocess": "tensorflow.keras.applications.resnet50.preprocess_input",
+  "augmentation": {
+    "enabled": true,
+    "layers": [
+      "RandomFlip(horizontal)",
+      "RandomTranslation(0.1, 0.1)",
+      "RandomZoom(0.1)",
+      "RandomRotation(0.05, seed=SEED)"
+    ]
+  },
+  "notes": [
+    "Testset wird nicht fürs Training verwendet, nur für finale Evaluation.",
+    "Augmentation nur im Training aktiv (nicht bei Test/Inference)."
+  ]
+}

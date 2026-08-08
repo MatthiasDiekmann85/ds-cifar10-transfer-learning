@@ -1,0 +1,16 @@
+true_label,predicted_label,count,share_of_all_errors
+cat,dog,163,0.0420
+dog,cat,163,0.0420
+deer,frog,163,0.0420
+deer,horse,161,0.0415
+automobile,truck,152,0.0392
+bird,frog,148,0.0381
+truck,automobile,146,0.0376
+airplane,ship,144,0.0371
+cat,frog,129,0.0332
+bird,deer,100,0.0258
+ship,airplane,94,0.0242
+dog,horse,85,0.0219
+cat,bird,80,0.0206
+dog,frog,75,0.0193
+horse,dog,71,0.0183

@@ -1,0 +1,58 @@
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments, editors and worktrees
+.venv/
+venv/
+.idea/
+.vscode/
+.worktrees/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw data is downloaded separately
+data/*
+!data/README.md
+train.csv
+test.csv
+*_predictions*.csv
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.tfrecord*
+
+# Generated models and run artifacts
+artifacts/
+models/
+outputs/
+logs/
+wandb/
+mlruns/
+*.keras
+*.h5
+*.hdf5
+*.log
+
+# Private course material and bulk exports
+Bewertung.txt
+*_WORK.ipynb
+*_Arbeitsstand*.ipynb
+private/
+*.zip
+*.tar
+*.tar.gz
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Operating system
+.DS_Store
+Thumbs.db
