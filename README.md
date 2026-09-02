@@ -1,5 +1,7 @@
 # CIFAR-10-Bildklassifikation mit ResNet50
 
+![Tests](https://github.com/MatthiasDiekmann85/cifar10-transfer-learning/actions/workflows/tests.yml/badge.svg)
+
 Dieses Computer-Vision-Projekt klassifiziert 32×32-RGB-Bilder des CIFAR-10-Datensatzes in zehn Objektklassen. Im Mittelpunkt stehen ein nachvollziehbarer Transfer-Learning-Workflow, der direkte Vergleich von eingefrorener Feature-Basis und Fine-Tuning sowie eine klassenbezogene Fehleranalyse.
 
 Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung. Der Portfolioumfang enthält die vollständige finale Projektarbeit, ihre fachlichen Notebook-Ausgaben sowie ausgewählte Ergebnis- und Analyseplots; Kursnotebooks, Übungen, Bewertungsfeedback und interne Arbeitsunterlagen sind nicht Teil dieses Repositorys.
@@ -46,6 +48,10 @@ Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von ei
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
 ├── notebooks/
 │   └── cifar10_resnet50_classification.ipynb
 ├── data/

@@ -13,9 +13,11 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_PATH = REPOSITORY_ROOT / "notebooks" / "cifar10_resnet50_classification.ipynb"
 
 EXPECTED_PUBLIC_FILES = {
+    ".github/workflows/tests.yml",
     ".gitattributes",
     ".gitignore",
     "README.md",
+    "LICENSE",
     "data/README.md",
     "notebooks/cifar10_resnet50_classification.ipynb",
     "requirements.txt",
