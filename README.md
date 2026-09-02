@@ -4,7 +4,7 @@
 
 Dieses Computer-Vision-Projekt klassifiziert 32×32-RGB-Bilder des CIFAR-10-Datensatzes in zehn Objektklassen. Im Mittelpunkt stehen ein nachvollziehbarer Transfer-Learning-Workflow, der direkte Vergleich von eingefrorener Feature-Basis und Fine-Tuning sowie eine klassenbezogene Fehleranalyse.
 
-Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung. Der Portfolioumfang enthält die vollständige finale Projektarbeit, ihre fachlichen Notebook-Ausgaben sowie ausgewählte Ergebnis- und Analyseplots; Kursnotebooks, Übungen, Bewertungsfeedback und interne Arbeitsunterlagen sind nicht Teil dieses Repositorys.
+Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung.
 
 ## Ergebnis
 
@@ -40,7 +40,7 @@ Phase 1 bleibt das Hauptmodell, weil sie auf dem unveränderten offiziellen Test
 
 Verwendet wurde [CIFAR-10 von Alex Krizhevsky, Vinod Nair und Geoffrey Hinton](https://www.cs.toronto.edu/~kriz/cifar.html). Die [TensorFlow-API](https://www.tensorflow.org/api_docs/python/tf/keras/datasets/cifar10/load_data) liefert 50.000 Trainings- und 10.000 Testbilder samt Labels.
 
-Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die im finalen Notebook gespeicherten Beispielgrids und die ausgewählten Fehlklassifikationsplots bleiben als fachliche Bestandteile der EDA und Fehleranalyse erhalten; sie bilden nur eine kleine visualisierte Auswahl und keinen Ersatz oder zeilenweisen Export des Datensatzes. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in [data/README.md](data/README.md) dokumentiert.
+Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die Beispielgrids und Fehlklassifikationsplots im Notebook sind Bestandteil der EDA und Fehleranalyse. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in [data/README.md](data/README.md) dokumentiert.
 
 Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von einer Weitergabe der CIFAR-10-Rohbilder getrennt.
 
@@ -88,7 +88,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. Das Notebook nutzt Colab-Dateidialoge und den dortigen Arbeitsordner `/content`; bei einem Lauf von oben lädt Keras CIFAR-10 automatisch. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys. Das Notebook wurde für die Veröffentlichung nicht neu ausgeführt.
+Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. Das Notebook nutzt Colab-Dateidialoge und den dortigen Arbeitsordner `/content`; bei einem Lauf von oben lädt Keras CIFAR-10 automatisch. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.
 
 ## Grenzen und nächste Schritte
 
@@ -97,7 +97,3 @@ Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. 
 - Die Wahl zwischen Phase 1 und Phase 2 erfolgt anhand der Testmetriken. Damit ist das Ergebnis kein strikt einmaliger, postselektiver Testschätzer; künftige Läufe sollten die Phasen auf Validierungsdaten wählen und das Testset erst danach genau einmal auswerten.
 - Weder Modellgewichte noch ein produktiver Inferenzdienst sind enthalten.
 - Sinnvolle nächste Experimente sind das vollständige Trainingsset, CIFAR-spezifischere Architekturen, systematische Unfreeze-Strategien, wiederholte Läufe und Kalibrierungsanalysen.
-
-## Veröffentlichungskopie
-
-Die Portfolio-Kopie bewahrt alle 229 Zellquellen, sämtliche 68 Codequellen, deren Ausführungszähler und alle fachlichen Notebook-Ausgaben des finalen Originals. Dazu gehören ausdrücklich Beispielgrids, Pairwise-Klassenvergleiche und visualisierte Fehlklassifikationen. Entfernt wurden ausschließlich persönliche Google-Colab-Laufzeitmetadaten (`executionInfo.user`); Analyse, Code und Ergebnisse blieben unverändert. Der Codequellen- und der Output-Hash entsprechen dem finalen Originalnotebook.
