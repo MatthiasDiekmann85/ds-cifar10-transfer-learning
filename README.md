@@ -4,8 +4,6 @@
 
 Dieses Computer-Vision-Projekt klassifiziert 32×32-RGB-Bilder des CIFAR-10-Datensatzes in zehn Objektklassen. Im Mittelpunkt stehen ein nachvollziehbarer Transfer-Learning-Workflow, der direkte Vergleich von eingefrorener Feature-Basis und Fine-Tuning sowie eine klassenbezogene Fehleranalyse.
 
-Das Projekt entstand als eigenständige Projektarbeit im Rahmen einer Data-Science-Fortbildung.
-
 ## Ergebnis
 
 Das ausgewählte Modell verwendet eine mit ImageNet-Gewichten vortrainierte ResNet50-Basis und einen regulierten Klassifikationskopf. Das reine Head-Training mit eingefrorener Basis war im gespeicherten Lauf besser als das anschließende Fine-Tuning der letzten 100 ResNet-Layer.
