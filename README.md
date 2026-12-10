@@ -92,5 +92,5 @@ Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. 
 
 - Der dokumentierte Lauf verwendet nur 10.000 von 50.000 Trainingsbildern und genau einen Seed.
 - ResNet50 ist für deutlich größere Bilder vortrainiert; die Übertragung auf 32×32-Bilder verliert feine Merkmale.
-- Die Wahl zwischen Phase 1 und Phase 2 erfolgt anhand der Testmetriken. Damit ist das Ergebnis kein strikt einmaliger, postselektiver Testschätzer; künftige Läufe sollten die Phasen auf Validierungsdaten wählen und das Testset erst danach genau einmal auswerten.
+- Die Wahl zwischen Phase 1 und Phase 2 erfolgte anhand der Testmetriken; das berichtete Testergebnis ist daher leicht optimistisch. Künftig sollte die Auswahl auf Validierungsdaten erfolgen und das Testset nur einmal ausgewertet werden.
 - Sinnvolle nächste Experimente sind das vollständige Trainingsset, CIFAR-spezifischere Architekturen, systematische Unfreeze-Strategien, wiederholte Läufe und Kalibrierungsanalysen.
