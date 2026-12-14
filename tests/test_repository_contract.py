@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import subprocess
+import tomllib
 import unittest
 from pathlib import Path
 from urllib.parse import unquote
@@ -20,7 +21,9 @@ EXPECTED_PUBLIC_FILES = {
     "LICENSE",
     "data/README.md",
     "notebooks/cifar10_resnet50_classification.ipynb",
-    "requirements.txt",
+    ".python-version",
+    "pyproject.toml",
+    "uv.lock",
     "results/classification_report.csv",
     "results/classification_report.txt",
     "results/confusion_matrix_test.png",
@@ -414,13 +417,12 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             "sys",
             "google",  # supplied by the documented Google Colab runtime
         }
-        requirements = {
-            re.split(r"[<=>!~]", line, maxsplit=1)[0].strip().lower()
-            for line in (REPOSITORY_ROOT / "requirements.txt")
-            .read_text(encoding="utf-8")
-            .splitlines()
-            if line.strip() and not line.lstrip().startswith("#")
-        }
+        with (REPOSITORY_ROOT / "pyproject.toml").open("rb") as handle:
+            dependencies = tomllib.load(handle)["project"]["dependencies"]
+        requirements = set()
+        for dependency in dependencies:
+            self.assertRegex(dependency, r"^[\w.-]+==[\d.]+$")
+            requirements.add(dependency.split("==")[0].lower())
         package_to_import = {"scikit-learn": "sklearn"}
         covered_imports = {package_to_import.get(name, name) for name in requirements}
         self.assertEqual(third_party, covered_imports)

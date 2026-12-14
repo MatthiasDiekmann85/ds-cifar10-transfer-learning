@@ -70,23 +70,44 @@ Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von ei
 │   └── model_summary.txt
 ├── tests/
 │   └── test_repository_contract.py
-├── requirements.txt
+├── .python-version
+├── pyproject.toml
+├── uv.lock
 ├── .gitignore
 └── .gitattributes
 ```
 
 ## Installation und Ausführung
 
-Die Referenzausführung nutzte Python 3.12.12 und TensorFlow 2.19.0. Die Kernabhängigkeiten lassen sich lokal installieren:
+In einer frischen PowerShell im Projektordner wählt dieser Befehl für die Dauer der Sitzung das eigene Interpreterverzeichnis. uv verwendet es für alle folgenden Projektbefehle.
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+$env:UV_PYTHON_INSTALL_DIR = Join-Path (uv python dir) "ds-computervision-projekt"
 ```
 
-Für die vollständige erneute Ausführung wird Google Colab mit GPU empfohlen. Das Notebook nutzt Colab-Dateidialoge und den dortigen Arbeitsordner `/content`; bei einem Lauf von oben lädt Keras CIFAR-10 automatisch. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.
+Zur Ersteinrichtung den Interpreter bereitstellen, die Projektumgebung synchronisieren, die gespeicherten Ergebnisse prüfen und den Kernel für Jupyter oder VS Code registrieren.
+
+```powershell
+uv python install 3.12.12 --no-bin --no-registry
+uv sync --locked
+uv run --locked python -B -m unittest discover -s tests -v
+uv run --locked python -m ipykernel install --user --name ds-computervision-projekt --display-name "DS_ComputerVision_Projekt (Python 3.12.12)"
+```
+
+| Komponente | Version | Herkunft |
+| --- | --- | --- |
+| Python | 3.12.12 | belegt, Versionsausgabe im Notebook |
+| TensorFlow | 2.19.0 | belegt, Versionsausgabe im Notebook |
+| NumPy | 2.0.2 | Näherung |
+| pandas | 2.2.2 | Näherung |
+| Matplotlib | 3.10.0 | Näherung |
+| scikit-learn | 1.6.1 | Näherung |
+| ipykernel (Entwicklung) | 6.17.1 | Näherung |
+| nbclient (Entwicklung) | 0.10.4 | Näherung |
+
+Die Näherungen stammen aus der [Paketliste der Colab-Laufzeit 2026.01](https://github.com/googlecolab/backend-info/blob/bd8aaa4580401a7fbf96a52fab5a7acf96f50b73/pip-freeze.txt), deren Python- und TensorFlow-Versionen dem dokumentierten Lauf entsprechen.
+
+Für einen erneuten Lauf eine Kopie des Notebooks verwenden. Die erste Codezelle importiert `google.colab.files`. Weitere Zellen lesen und schreiben unter `/content`. Der vollständige Ablauf setzt Google Colab voraus. Keras lädt CIFAR-10 beim ersten Datenzugriff herunter. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.
 
 ## Grenzen und nächste Schritte
 
