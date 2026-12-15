@@ -79,17 +79,16 @@ Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von ei
 
 ## Installation und Ausführung
 
-In einer frischen PowerShell im Projektordner wählt dieser Befehl für die Dauer der Sitzung das eigene Interpreterverzeichnis. uv verwendet es für alle folgenden Projektbefehle.
+Im Projektordner Python 3.12.12 in der gemeinsamen uv-Ablage bereitstellen und die Projektumgebung aus der Lockdatei einrichten.
 
 ```powershell
-$env:UV_PYTHON_INSTALL_DIR = Join-Path (uv python dir) "ds-computervision-projekt"
+uv python install 3.12.12
+uv sync --locked
 ```
 
-Zur Ersteinrichtung den Interpreter bereitstellen, die Projektumgebung synchronisieren, die gespeicherten Ergebnisse prüfen und den Kernel für Jupyter oder VS Code registrieren.
+Die gespeicherten Ergebnisse prüfen und den Kernel für Jupyter oder VS Code registrieren.
 
 ```powershell
-uv python install 3.12.12 --no-bin --no-registry
-uv sync --locked
 uv run --locked python -B -m unittest discover -s tests -v
 uv run --locked python -m ipykernel install --user --name ds-computervision-projekt --display-name "DS_ComputerVision_Projekt (Python 3.12.12)"
 ```
