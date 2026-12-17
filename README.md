@@ -47,7 +47,6 @@ Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pic
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
-├── LICENSE
 ├── notebooks/
 │   └── cifar10_resnet50_classification.ipynb
 ├── data/

@@ -18,7 +18,6 @@ EXPECTED_PUBLIC_FILES = {
     ".gitattributes",
     ".gitignore",
     "README.md",
-    "LICENSE",
     "data/README.md",
     "notebooks/cifar10_resnet50_classification.ipynb",
     ".python-version",
