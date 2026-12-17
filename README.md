@@ -40,8 +40,6 @@ Verwendet wurde [CIFAR-10 von Alex Krizhevsky, Vinod Nair und Geoffrey Hinton](h
 
 Dieses Repository enthält keine CIFAR-10-Datensatzarchive und keine Dataset-Pickles. Die Beispielgrids und Fehlklassifikationsplots im Notebook sind Bestandteil der EDA und Fehleranalyse. Die offizielle CIFAR-Seite bittet um Zitation des technischen Reports, weist aber keine separate Weitergabelizenz aus. Download, Schema und Zitationshinweis sind in [data/README.md](data/README.md) dokumentiert.
 
-Die Veröffentlichung des eigenen Analyse- und Modellcodes ist damit klar von einer Weitergabe der CIFAR-10-Rohbilder getrennt.
-
 ## Projektstruktur
 
 ```text
@@ -92,19 +90,6 @@ Die gespeicherten Ergebnisse prüfen und den Kernel für Jupyter oder VS Code re
 uv run --locked python -B -m unittest discover -s tests -v
 uv run --locked python -m ipykernel install --user --name ds-computervision-projekt --display-name "DS_ComputerVision_Projekt (Python 3.12.12)"
 ```
-
-| Komponente | Version | Herkunft |
-| --- | --- | --- |
-| Python | 3.12.12 | belegt, Versionsausgabe im Notebook |
-| TensorFlow | 2.19.0 | belegt, Versionsausgabe im Notebook |
-| NumPy | 2.0.2 | Näherung |
-| pandas | 2.2.2 | Näherung |
-| Matplotlib | 3.10.0 | Näherung |
-| scikit-learn | 1.6.1 | Näherung |
-| ipykernel (Entwicklung) | 6.17.1 | Näherung |
-| nbclient (Entwicklung) | 0.10.4 | Näherung |
-
-Die Näherungen stammen aus der [Paketliste der Colab-Laufzeit 2026.01](https://github.com/googlecolab/backend-info/blob/bd8aaa4580401a7fbf96a52fab5a7acf96f50b73/pip-freeze.txt), deren Python- und TensorFlow-Versionen dem dokumentierten Lauf entsprechen.
 
 Für einen erneuten Lauf eine Kopie des Notebooks verwenden. Die erste Codezelle importiert `google.colab.files`. Weitere Zellen lesen und schreiben unter `/content`. Der vollständige Ablauf setzt Google Colab voraus. Keras lädt CIFAR-10 beim ersten Datenzugriff herunter. Gespeicherte Modellgewichte sind wegen ihrer Größe nicht Teil des Repositorys.
 
